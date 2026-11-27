@@ -218,8 +218,8 @@ vim.lsp.enable("gopls")
 --- ----------
 --- Kotlin
 --- ----------
-vim.lsp.config("kotlin_language_server", {})
-vim.lsp.enable("kotlin_language_server")
+vim.lsp.config("kotlin_lsp", {})
+vim.lsp.enable("kotlin_lsp")
 
 --- ----------
 --- Typst

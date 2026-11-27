@@ -3,6 +3,7 @@ let
   devicetree-language-server =
     pkgs.callPackage ./../../build-packages/devicetree-language-server.nix
       { };
+  kotlin-lsp = pkgs.callPackage ./../../build-packages/kotlin-lsp.nix { };
 in
 {
   home.packages = with pkgs; [
@@ -10,7 +11,7 @@ in
     astro-language-server # Astro
     devicetree-language-server # Device Tree
     gopls # Go Lang
-    kotlin-language-server # Kotlin
+    kotlin-lsp # Kotlin
     lua-language-server # Lua
     rust-analyzer # Rust
     sqls # SQL
