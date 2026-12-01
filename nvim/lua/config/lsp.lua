@@ -31,6 +31,7 @@ vim.lsp.config("clangd", {
 		"--enable-config",
 		"--background-index",
 		"--clang-tidy",
+		"--query-driver=/nix/store/*-gcc-arm-embedded-*/bin/arm-none-eabi-*",
 	},
 })
 vim.lsp.enable("clangd")
