@@ -37,7 +37,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id="BongoCat.x86-64"
+    match app-id=r#"^BongoCat\.x86[-_]64$"#
     open-floating true
     default-floating-position x=0 y=0 relative-to="bottom"
     default-window-height { proportion 1.0; }
