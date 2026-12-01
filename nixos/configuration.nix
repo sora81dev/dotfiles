@@ -28,7 +28,21 @@
   _module.args = { inherit inputs; };
 
   # boot.loader.systemd-boot.enable = true;
-  programs.nix-ld.enable = true;
+  programs.nix-ld = {
+    enable = true;
+
+    libraries = with pkgs; [
+      libGL
+      libX11
+      libXext
+      libXrender
+      libXi
+      libXtst
+      libXrandr
+      fontconfig
+      freetype
+    ];
+  };
 
   nix.settings = {
     experimental-features = [
