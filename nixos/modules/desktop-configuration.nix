@@ -13,6 +13,8 @@ let
       name = "xwayland-satellite-${version}";
       hash = "sha256-gMGFvnbxM3hD5fmkSimaFd87GEf6BXFe/MGjoS6VNVU=";
     };
+    # Scale X11 input shapes to logical coords (click-through for e.g. BongoCat)
+    patches = (old.patches or [ ]) ++ [ ./patches/xwayland-satellite-scale-input-region.patch ];
   });
 in
 {

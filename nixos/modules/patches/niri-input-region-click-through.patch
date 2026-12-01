@@ -1,0 +1,15 @@
+--- a/src/layout/tile.rs	2026-12-02 01:16:23.596584353 +0900
++++ b/src/layout/tile.rs	2026-12-02 01:16:30.493654161 +0900
+@@ -888,7 +888,11 @@
+         if self.is_in_input_region(point) {
+             let win_pos = self.buf_loc() + offset;
+             Some(HitType::Input { win_pos })
+-        } else if self.is_in_activation_region(point) {
++        } else if self.is_in_activation_region(point)
++            // Let clicks outside the window's input region (but inside its geometry) fall through
++            // to whatever is below, e.g. click-through overlay windows. Borders still activate.
++            && !Rectangle::new(self.window_loc(), self.animated_window_size()).contains(point)
++        {
+             Some(HitType::Activate {
+                 is_tab_indicator: false,
+             })

@@ -1,0 +1,55 @@
+--- a/src/server/dispatch.rs	2026-12-02 01:16:23.598584374 +0900
++++ b/src/server/dispatch.rs	2026-12-02 01:16:36.587715942 +0900
+@@ -185,7 +185,7 @@
+ 
+ impl<S: X11Selection> Dispatch<WlRegion, client::wl_region::WlRegion> for InnerServerState<S> {
+     fn request(
+-        _: &mut Self,
++        state: &mut Self,
+         _: &wayland_server::Client,
+         _: &WlRegion,
+         request: <WlRegion as Resource>::Request,
+@@ -193,12 +193,37 @@
+         _: &DisplayHandle,
+         _: &mut wayland_server::DataInit<'_, Self>,
+     ) {
+-        macros::simple_event_shunt! {
+-            client, request: wl_region::Request => [
+-                Add { x, y, width, height },
+-                Subtract { x, y, width, height },
+-                Destroy
+-            ]
++        // Xwayland sends regions in X11 pixels, but the surface is scaled down with a viewport,
++        // so convert them to surface-local (logical) coordinates.
++        let scale = state.current_scale;
++        let to_logical = |x: i32, y: i32, width: i32, height: i32| {
++            let x1 = (x as f64 / scale).floor() as i32;
++            let y1 = (y as f64 / scale).floor() as i32;
++            let x2 = ((x + width) as f64 / scale).ceil() as i32;
++            let y2 = ((y + height) as f64 / scale).ceil() as i32;
++            (x1, y1, x2 - x1, y2 - y1)
++        };
++        match request {
++            wl_region::Request::Add {
++                x,
++                y,
++                width,
++                height,
++            } => {
++                let (x, y, width, height) = to_logical(x, y, width, height);
++                client.add(x, y, width, height);
++            }
++            wl_region::Request::Subtract {
++                x,
++                y,
++                width,
++                height,
++            } => {
++                let (x, y, width, height) = to_logical(x, y, width, height);
++                client.subtract(x, y, width, height);
++            }
++            wl_region::Request::Destroy => client.destroy(),
++            other => warn!("unhandled region request: {other:?}"),
+         }
+     }
+ }
