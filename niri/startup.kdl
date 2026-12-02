@@ -3,3 +3,5 @@ spawn-at-startup "hyprpaper"
 spawn-at-startup "swaync"
 
 spawn-at-startup "bash ~/.config/niri/scripts/reorder-workspaces.sh"
+
+spawn-sh-at-startup "sleep 5; steam -silent steam://rungameid/3419430 >/dev/null 2>&1"
