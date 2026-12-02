@@ -2,6 +2,6 @@
 {
   programs.rofi = {
     enable = true;
-    theme = "arthur";
+    theme = "Arc";
   };
 }
