@@ -217,6 +217,12 @@ vim.lsp.config("gopls", {})
 vim.lsp.enable("gopls")
 
 --- ----------
+--- Lua (Neovim API は lazydev.nvim が補完)
+--- ----------
+vim.lsp.config("lua_ls", {})
+vim.lsp.enable("lua_ls")
+
+--- ----------
 --- Java
 --- ----------
 vim.lsp.config("jdtls", {})
