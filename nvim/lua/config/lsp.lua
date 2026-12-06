@@ -217,6 +217,12 @@ vim.lsp.config("gopls", {})
 vim.lsp.enable("gopls")
 
 --- ----------
+--- Java
+--- ----------
+vim.lsp.config("jdtls", {})
+vim.lsp.enable("jdtls")
+
+--- ----------
 --- Kotlin
 --- ----------
 vim.lsp.config("kotlin_lsp", {})

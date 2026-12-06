@@ -11,6 +11,7 @@ in
     astro-language-server # Astro
     devicetree-language-server # Device Tree
     gopls # Go Lang
+    jdt-language-server # Java
     kotlin-lsp # Kotlin
     lua-language-server # Lua
     rust-analyzer # Rust
