@@ -23,6 +23,7 @@
     ./swaync
     ./thunderbird
     ./typst
+    ./unity
     ./vial
     ./vscode
     ./waybar
