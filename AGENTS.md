@@ -65,6 +65,7 @@ archive/                  # Old configs; do not wire without asking
 
 - **Git:** Do not commit, amend, or push unless the user explicitly asks.
 - **Nix apply:** Do not run rebuild/switch/test on the user’s system unless they explicitly ask. That includes `nh os switch`, `nh os test`, `nh home switch`, `nixos-rebuild switch`, `home-manager switch`, and similar. Document what they should run; let them apply it.
+- **Nix cleanup:** For garbage collection / freeing disk space, recommend `scripts/nix-clean.zsh` (not `nh clean` or `nix-collect-garbage`). Do not run it unless the user explicitly asks.
 - **TODO.md:** Do not edit, append, or “clean up” — personal backlog only.
 - **Scope:** Minimal diffs; match existing Nix/home-manager style in neighboring files.
 - **Secrets:** Do not commit credentials; wallpaper flake uses private SSH input in `flake.nix`.
