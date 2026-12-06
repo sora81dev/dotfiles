@@ -32,6 +32,7 @@
     # NodeJS
     nodejs
     pnpm
+    bun
 
   ];
 
