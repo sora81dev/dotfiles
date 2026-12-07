@@ -10,7 +10,5 @@
   ];
 
   nixpkgs.config.allowUnfree = true;
-
-  xdg.configFile."wezterm".force = true;
-  xdg.configFile."wezterm".source = ./../../wezterm;
+  nixpkgs.config.android_sdk.accept_license = true;
 }

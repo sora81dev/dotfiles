@@ -66,9 +66,11 @@
 
       homeConfigurations."sora81dev" = home-manager.lib.homeManagerConfiguration {
         pkgs = nixpkgs.legacyPackages.x86_64-linux;
-        backupFileExtension = "backup";
 
-        modules = [ ./nixos/home/shared.nix ];
+        modules = [
+          ./nixos/home/shared.nix
+          { home.backupFileExtension = "backup"; }
+        ];
         extraSpecialArgs = {
           isNixOS = false;
         };
