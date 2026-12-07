@@ -165,7 +165,8 @@ vim.lsp.enable("sqls")
 --- ----------
 --- Device Tree
 --- ----------
-local zephyr_base = vim.env.ZEPHYR_BASE
+-- Fall back to "" so this file still loads when ZEPHYR_BASE is unset
+local zephyr_base = (vim.env.ZEPHYR_BASE or ""):gsub("/$", "")
 local project_root = "/home/sora81dev/Learn/Zephyr/0002_led-pwm"
 
 vim.lsp.config("dts_lsp", {
@@ -187,7 +188,6 @@ vim.lsp.config("dts_lsp", {
 				zephyr_base .. "/dts/xtensa",
 				zephyr_base .. "/include",
 				zephyr_base .. "/include/zephyr",
-				zephyr_base .. "/dts/arm",
 				zephyr_base .. "/dts/arc",
 				zephyr_base .. "/dts/posix",
 				zephyr_base .. "/dts/sparc",
@@ -233,7 +233,9 @@ vim.lsp.config("dts_lsp", {
 	},
 })
 
-vim.lsp.enable("dts_lsp")
+if vim.env.ZEPHYR_BASE then
+	vim.lsp.enable("dts_lsp")
+end
 
 --- ----------
 --- Go Lang
