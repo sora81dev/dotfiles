@@ -25,14 +25,39 @@ vim.lsp.enable("ts_ls")
 -- ----------
 -- C Language
 -- ----------
+local function uses_arm_toolchain(root_dir)
+	if not root_dir then
+		return false
+	end
+	for _, path in ipairs({ "compile_commands.json", "build/compile_commands.json" }) do
+		local f = io.open(vim.fs.joinpath(root_dir, path), "r")
+		if f then
+			local content = f:read("*a")
+			f:close()
+			if content:find("arm-none-eabi", 1, true) then
+				return true
+			end
+		end
+	end
+	return false
+end
+
 vim.lsp.config("clangd", {
-	cmd = {
-		"clangd",
-		"--enable-config",
-		"--background-index",
-		"--clang-tidy",
-		"--query-driver=/nix/store/*-gcc-arm-embedded-*/bin/arm-none-eabi-*",
-	},
+	cmd = function(dispatchers, config)
+		local cmd = {
+			"clangd",
+			"--enable-config",
+			"--background-index",
+			"--clang-tidy",
+		}
+		if uses_arm_toolchain(config.root_dir) then
+			table.insert(cmd, "--query-driver=/nix/store/*-gcc-arm-embedded-*/bin/arm-none-eabi-*")
+		end
+		return vim.lsp.rpc.start(cmd, dispatchers, {
+			cwd = config.cmd_cwd or config.root_dir,
+			env = config.cmd_env,
+		})
+	end,
 })
 vim.lsp.enable("clangd")
 
