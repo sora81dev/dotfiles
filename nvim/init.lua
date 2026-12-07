@@ -47,6 +47,34 @@ vim.api.nvim_create_autocmd("QuickFixCmdPost", {
 	end,
 })
 
+-- Delete Empty Unnamed Buffers --
+-- Remove untouched [No Name] buffers (shown as "[buffer N]" in barbar) once a named buffer is entered
+vim.api.nvim_create_autocmd("BufEnter", {
+	callback = function(args)
+		if vim.api.nvim_buf_get_name(args.buf) == "" then
+			return
+		end
+		for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+			if
+				buf ~= args.buf
+				and vim.bo[buf].buflisted
+				and vim.bo[buf].buftype == ""
+				and vim.api.nvim_buf_get_name(buf) == ""
+				and not vim.bo[buf].modified
+				and vim.api.nvim_buf_line_count(buf) == 1
+				and vim.api.nvim_buf_get_lines(buf, 0, 1, false)[1] == ""
+				and #vim.fn.win_findbuf(buf) == 0
+			then
+				vim.schedule(function()
+					if vim.api.nvim_buf_is_valid(buf) then
+						pcall(vim.api.nvim_buf_delete, buf, {})
+					end
+				end)
+			end
+		end
+	end,
+})
+
 vim.filetype.add({
 	extension = {
 		tsx = "typescriptreact",
