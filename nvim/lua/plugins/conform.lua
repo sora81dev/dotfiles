@@ -20,7 +20,7 @@ return {
       -- 保存時に自動で整形する設定
       format_on_save = {
         timeout_ms = 500,
-        lsp_fallback = true, -- Prettierがない場合はLSPで整形
+        lsp_format = "fallback", -- Prettierがない場合はLSPで整形
       },
     },
   }
