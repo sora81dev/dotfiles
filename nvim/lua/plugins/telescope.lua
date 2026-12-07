@@ -15,11 +15,11 @@ return {
         "%.metadata/",
       },
       mappings = {},
-      pickers = {
-        find_files = {
-          hidden = true,
-        },
+    },
+    pickers = {
+      find_files = {
+        hidden = true,
       },
-    }
+    },
   }
 }
