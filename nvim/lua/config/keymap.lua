@@ -61,3 +61,70 @@ map("n", "gM", "<cmd>Glance implementations<cr>", def_opts)
 -- namu --
 map("n", "<leader>ss", "<cmd>Namu symbols<cr>", def_opts)
 map("n", "<leader>sw", "<cmd>Namu workspace<cr>", def_opts)
+
+-- nvim-cmp --
+-- Fall back to the native key when the cmp menu is not visible
+local function cmp_or_fallback(action, key)
+	return function()
+		local ok, cmp = pcall(require, "cmp")
+		if ok and cmp.visible() then
+			cmp[action]()
+		else
+			vim.api.nvim_feedkeys(vim.keycode(key), "n", false)
+		end
+	end
+end
+
+map({ "i", "s" }, "<C-n>", cmp_or_fallback("select_next_item", "<C-n>"), def_opts)
+map({ "i", "s" }, "<C-p>", cmp_or_fallback("select_prev_item", "<C-p>"), def_opts)
+map("i", "<C-e>", cmp_or_fallback("abort", "<C-e>"), def_opts)
+
+map({ "i", "s" }, "<Tab>", function()
+	local ok, cmp = pcall(require, "cmp")
+	local luasnip = require("luasnip")
+	if ok and cmp.visible() then
+		local line = vim.api.nvim_get_current_line()
+		local col = vim.api.nvim_win_get_cursor(0)[2]
+		local before_cursor = line:sub(1, col)
+
+		local is_astro_component = vim.bo.filetype == "astro" and before_cursor:match("<[%u][%w_]*$")
+
+		cmp.confirm({ select = true })
+
+		if is_astro_component then
+			vim.schedule(function()
+				local row, current_col = unpack(vim.api.nvim_win_get_cursor(0))
+
+				vim.api.nvim_buf_set_text(0, row - 1, current_col, row - 1, current_col, { " />" })
+
+				-- Place the cursor after the space, right before "/>"
+				vim.api.nvim_win_set_cursor(0, { row, current_col + 1 })
+			end)
+		end
+	elseif luasnip.expand_or_jumpable() then
+		luasnip.expand_or_jump()
+	else
+		vim.api.nvim_feedkeys(vim.keycode("<Tab>"), "n", false)
+	end
+end, def_opts)
+
+map({ "i", "s" }, "<S-Tab>", function()
+	local ok, cmp = pcall(require, "cmp")
+	local luasnip = require("luasnip")
+	if ok and cmp.visible() then
+		cmp.select_prev_item()
+	elseif luasnip.jumpable(-1) then
+		luasnip.jump(-1)
+	else
+		vim.api.nvim_feedkeys(vim.keycode("<S-Tab>"), "n", false)
+	end
+end, def_opts)
+
+map("i", "<C-Space>", function()
+	require("cmp").complete()
+end, def_opts)
+
+-- gitgraph --
+map("n", "<leader>gl", function()
+	require("gitgraph").draw({}, { all = true, max_count = 5000 })
+end, vim.tbl_extend("force", def_opts, { desc = "GitGraph - Draw" }))

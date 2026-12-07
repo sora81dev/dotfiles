@@ -1,5 +1,6 @@
 return {
   'isakbm/gitgraph.nvim',
+  lazy = true,
   opts = {
     git_cmd = "git",
     symbols = {
@@ -17,15 +18,6 @@ return {
       on_select_range_commit = function(from, to)
         print('selected range:', from.hash, to.hash)
       end,
-    },
-  },
-  keys = {
-    {
-      "<leader>gl",
-      function()
-        require('gitgraph').draw({}, { all = true, max_count = 5000 })
-      end,
-      desc = "GitGraph - Draw",
     },
   },
 }
