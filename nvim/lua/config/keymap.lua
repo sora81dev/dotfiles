@@ -157,3 +157,7 @@ map("n", "<leader>du", function()
 	require("dap")
 	require("dapui").toggle()
 end, vim.tbl_extend("force", def_opts, { desc = "DAP Toggle UI" }))
+
+-- Misc --
+-- Typing "q:" by mistake opens the command-line window; treat it as ":" instead
+map("n", "q:", ":", { noremap = true, desc = "Command-line (avoid cmdwin)" })
