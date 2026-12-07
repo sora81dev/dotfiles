@@ -5,10 +5,4 @@ return {
     event = { "BufReadPost", "BufNewFile" },
     lazy = false,
   },
-
-  {
-    "windwp/nvim-ts-autotag",
-    dependencies = { "nvim-treesitter/nvim-treesitter" },
-    opts = {}
-  },
 }
