@@ -28,6 +28,9 @@ require("lazy").setup({
     { import = "plugins" },
   },
 
+  -- ~/.config/nvim is a read-only Nix store path, so write the lockfile into the repo
+  lockfile = vim.fn.expand("~/dotfiles/nvim/lazy-lock.json"),
+
   checker = { enabled = true  },
   rocks   = { enabled = false },
   readme  = { enabled = false },
