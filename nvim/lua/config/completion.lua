@@ -1,6 +1,7 @@
 local group = vim.api.nvim_create_augroup("LspCompletion", {clear = true})
 
 vim.api.nvim_create_autocmd("TextChangedI", {
+  group = group,
   pattern = "*.astro",
   callback = function()
 
