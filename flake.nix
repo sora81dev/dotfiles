@@ -72,6 +72,7 @@
           { home.backupFileExtension = "backup"; }
         ];
         extraSpecialArgs = {
+          inherit inputs;
           isNixOS = false;
         };
       };
