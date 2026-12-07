@@ -113,12 +113,6 @@
     pkgs.sane-airscan
   ];
 
-  services.avahi = {
-    enable = true;
-    nssmdns4 = true;
-  };
-
-  users.groups.plugdev = { };
   services.udev.packages = with pkgs; [
     sane-airscan
     platformio-core.udev
@@ -135,8 +129,6 @@
       text = builtins.readFile ./../hardware/60-openocd.rules;
     })
   ];
-
-  users.groups.plugdev = { };
 
   # programs.hyprland = {
   #   enable = true;
