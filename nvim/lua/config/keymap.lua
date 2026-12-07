@@ -139,3 +139,21 @@ end, vim.tbl_extend("force", def_opts, { desc = "Flash" }))
 map({ "n", "o" }, "S", function()
 	require("flash").treesitter()
 end, vim.tbl_extend("force", def_opts, { desc = "Flash Treesitter" }))
+
+-- nvim-dap --
+local function dap_call(action)
+	return function()
+		require("dap")[action]()
+	end
+end
+
+map("n", "<leader>db", dap_call("toggle_breakpoint"), vim.tbl_extend("force", def_opts, { desc = "DAP Toggle Breakpoint" }))
+map("n", "<leader>dc", dap_call("continue"), vim.tbl_extend("force", def_opts, { desc = "DAP Continue / Start" }))
+map("n", "<leader>dn", dap_call("step_over"), vim.tbl_extend("force", def_opts, { desc = "DAP Step Over" }))
+map("n", "<leader>di", dap_call("step_into"), vim.tbl_extend("force", def_opts, { desc = "DAP Step Into" }))
+map("n", "<leader>do", dap_call("step_out"), vim.tbl_extend("force", def_opts, { desc = "DAP Step Out" }))
+map("n", "<leader>dt", dap_call("terminate"), vim.tbl_extend("force", def_opts, { desc = "DAP Terminate" }))
+map("n", "<leader>du", function()
+	require("dap")
+	require("dapui").toggle()
+end, vim.tbl_extend("force", def_opts, { desc = "DAP Toggle UI" }))
