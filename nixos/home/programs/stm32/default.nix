@@ -6,5 +6,10 @@ in
   home.packages = with pkgs; [
     stm32cubemx
     stm32cubeide
+
+    # Debugging (nvim-dap)
+    gdb # Multi-arch gdb with Python (`gdb -i dap`)
+    openocd
+    probe-rs-tools
   ];
 }
