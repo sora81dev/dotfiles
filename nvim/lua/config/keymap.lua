@@ -130,3 +130,12 @@ end, def_opts)
 map("n", "<leader>gl", function()
 	require("gitgraph").draw({}, { all = true, max_count = 5000 })
 end, vim.tbl_extend("force", def_opts, { desc = "GitGraph - Draw" }))
+
+-- flash --
+map({ "n", "x", "o" }, "s", function()
+	require("flash").jump()
+end, vim.tbl_extend("force", def_opts, { desc = "Flash" }))
+-- Visual "S" is left to nvim-surround
+map({ "n", "o" }, "S", function()
+	require("flash").treesitter()
+end, vim.tbl_extend("force", def_opts, { desc = "Flash Treesitter" }))
