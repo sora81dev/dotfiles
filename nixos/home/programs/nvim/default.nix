@@ -1,15 +1,11 @@
 { pkgs, ... }:
 let
-  devicetree-language-server =
-    pkgs.callPackage ./../../build-packages/devicetree-language-server.nix
-      { };
   kotlin-lsp = pkgs.callPackage ./../../build-packages/kotlin-lsp.nix { };
 in
 {
   home.packages = with pkgs; [
     # Language servers
     astro-language-server # Astro
-    devicetree-language-server # Device Tree
     gopls # Go Lang
     jdt-language-server # Java
     kotlin-lsp # Kotlin
