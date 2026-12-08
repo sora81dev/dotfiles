@@ -1,3 +1,6 @@
+-- Use biome in projects with biome.json, otherwise prettier
+local web = { "biome", "prettier", stop_after_first = true }
+
 return {
   -- 1. フォーマッタの実行管理 (Conform)
   {
@@ -9,13 +12,18 @@ return {
         lua = { "stylua" },
 
         astro = { "prettier" },
-        javascript = { "prettier" },
-        typescript = { "biome" },
-        javascriptreact = { "prettier" },
-        typescriptreact = { "prettier" },
+        javascript = web,
+        typescript = web,
+        javascriptreact = web,
+        typescriptreact = web,
         html = { "prettier" },
-        css = { "prettier" },
-        json = { "prettier" },
+        css = web,
+        json = web,
+        jsonc = web,
+      },
+      formatters = {
+        -- Skip biome when no biome.json is found (falls back to prettier)
+        biome = { require_cwd = true },
       },
       -- 保存時に自動で整形する設定
       format_on_save = {

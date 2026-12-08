@@ -23,6 +23,13 @@ vim.lsp.config("ts_ls", {})
 vim.lsp.enable("ts_ls")
 
 -- ----------
+-- Biome
+-- ----------
+-- Starts only in projects with biome.json; prefers the biome binary from node_modules
+vim.lsp.config("biome", {})
+vim.lsp.enable("biome")
+
+-- ----------
 -- C Language
 -- ----------
 local function uses_arm_toolchain(root_dir)
