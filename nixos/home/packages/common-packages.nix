@@ -44,7 +44,6 @@ in
 
     # Programming Editor
     idea
-    jetbrains.clion
 
     # Scannar
     simple-scan
