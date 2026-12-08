@@ -66,5 +66,8 @@ in
 
     icu
     libice
+
+    ntfs3g
+    parted
   ];
 }
