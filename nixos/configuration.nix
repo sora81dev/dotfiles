@@ -10,24 +10,7 @@
 
 {
   imports = [
-    ./modules/packages
-    ./modules/programs
-
-    ./modules/audio.nix
-    ./modules/bluetooth.nix
-    ./modules/boot.nix
-    ./modules/desktop-configuration.nix
-    ./modules/display-manager.nix
-    ./modules/fonts.nix
-    ./modules/keyboard.nix
-    ./modules/network.nix
-    ./modules/nix.nix
-    ./modules/nixpkgs.nix
-    ./modules/printing.nix
-    ./modules/scanner.nix
-    ./modules/ssh.nix
-    ./modules/udev.nix
-    ./modules/users.nix
+    ./modules
   ];
 
   _module.args = { inherit inputs; };
@@ -36,8 +19,6 @@
 
   time.timeZone = "Asia/Tokyo";
   networking.timeServers = options.networking.timeServers.default ++ [ "ntp.nict.jp" ];
-
-  services.xserver.exportConfiguration = true;
 
   system.stateVersion = "25.11"; # Did you read the comment?
 }

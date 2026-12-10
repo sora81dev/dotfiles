@@ -1,14 +1,11 @@
 { ... }:
 {
   imports = [
-    ./cloudflare-warp
-    ./docker
-    ./k3b
-    ./niri
-    ./postgreSQL
-    ./spotify
-    ./steam
-    ./tailscale
-    ./zoom
+    ./docker.nix
+    ./k3b.nix
+    ./postgresql.nix
+    ./spotify.nix
+    ./steam.nix
+    ./zoom.nix
   ];
 }

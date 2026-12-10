@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 let
   xwayland-satellite-latest = pkgs.xwayland-satellite.overrideAttrs (old: rec {
     version = "0.8.3";
@@ -18,38 +18,16 @@ let
   });
 in
 {
-  services.xserver.enable = true;
-  # services.displayManager.gdm.enable = true;
-  # services.desktopManager.gnome.enable = true;
-
-  environment.systemPackages = with pkgs; [
-    # For Compatibility
-    xwayland-satellite-latest
-
-    # Top Infobar
-    waybar
-
-    # Wallpaper
-    hyprpaper
-
-    # Quick Insert NerdFonts
-    rofimoji
-    wl-clipboard
-
-    # Control Brightess with CLI
-    brightnessctl
-  ];
-
   programs.niri.enable = true;
+  # Pass clicks outside a window's input region through (click-through overlays, e.g. BongoCat)
+  programs.niri.package = pkgs.niri.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [ ./patches/niri-input-region-click-through.patch ];
+  });
+
   programs.xwayland.enable = true;
 
-  # Trash / removable / network mounts for file managers
-  services.gvfs.enable = true;
-
-  xdg.portal = {
-    enable = true;
-    extraPortals = [
-      pkgs.xdg-desktop-portal-gtk
-    ];
-  };
+  environment.systemPackages = [
+    # X11 compatibility for niri
+    xwayland-satellite-latest
+  ];
 }

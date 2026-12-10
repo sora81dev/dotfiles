@@ -16,7 +16,7 @@
     (pkgs.writeTextFile {
       name = "openocd-udev-rules";
       destination = "/etc/udev/rules.d/60-openocd.rules";
-      text = builtins.readFile ../../hardware/60-openocd.rules;
+      text = builtins.readFile ../../../hardware/60-openocd.rules;
     })
   ];
 

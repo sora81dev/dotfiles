@@ -1,7 +1,5 @@
 { pkgs, ... }:
 {
-  nixpkgs.config.allowUnfree = true;
-
   environment.systemPackages = with pkgs; [
     vim
     wget
@@ -18,6 +16,4 @@
     ffmpeg
     wf-recorder
   ];
-
-  programs.zsh.enable = true;
 }

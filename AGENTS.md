@@ -18,7 +18,7 @@ After editing **system** modules under `nixos/modules/` or `configuration.nix`, 
 flake.nix                 # hp-notebook + homeConfigurations.sora81dev
 nixos/
   configuration.nix       # System imports, users, boot, timezone
-  modules/                # NixOS system modules (audio, network, keyboard, desktop…)
+  modules/                # NixOS system modules: core/ hardware/ desktop/ network/ programs/
   machines/hp-notebook/   # hardware-configuration.nix (only host today)
   home/
     shared.nix            # Entry: nixos.nix vs home-manager.nix by isNixOS
@@ -43,10 +43,10 @@ archive/                  # Old configs; do not wire without asking
 
 | Topic | Look here |
 |-------|-----------|
-| PipeWire / audio | `nixos/modules/audio.nix` |
-| Bluetooth | `nixos/modules/bluetooth.nix` |
-| Niri / portal / waybar | `nixos/modules/desktop-configuration.nix`, `nixos/modules/programs/niri/` |
-| Keyboard (system) | `nixos/modules/keyboard.nix` |
+| PipeWire / audio | `nixos/modules/hardware/audio.nix` |
+| Bluetooth | `nixos/modules/hardware/bluetooth.nix` |
+| Niri / portal / waybar | `nixos/modules/desktop/niri.nix`, `nixos/modules/desktop/common.nix` |
+| Keyboard (system) | `nixos/modules/hardware/keyboard.nix` |
 | Keymaps (Niri) | `niri/keymap.kdl`, `niri/config.kdl` |
 | Discord, GUI apps | `nixos/home/programs/gui-common-softwares.nix` |
 | Fcitx5 / Mozc | `nixos/home/programs/fcitx5/`, `fcitx5/` |

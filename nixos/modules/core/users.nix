@@ -16,4 +16,6 @@
     ];
   };
   users.groups.plugdev = { };
+
+  programs.zsh.enable = true;
 }

@@ -16,7 +16,5 @@
   environment.systemPackages = with pkgs; [
     pavucontrol
     pamixer
-    bluez
-    bluez-tools
   ];
 }
