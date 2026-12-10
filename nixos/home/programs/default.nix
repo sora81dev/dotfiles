@@ -20,6 +20,7 @@
     ./obsidian
     ./quickshell
     ./rofi
+    ./steam
     ./stm32
     ./swaync
     ./thunderbird
