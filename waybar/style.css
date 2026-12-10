@@ -51,3 +51,12 @@
 #battery.warning {
   font-weight: bold;
 }
+
+#custom-battery-sound {
+  padding-left: 2px;
+  padding-right: 10px;
+}
+
+#custom-battery-sound.muted {
+  color: #a0a0a0;
+}
