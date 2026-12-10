@@ -8,11 +8,7 @@
     unzip
     efibootmgr
 
-    gnomeExtensions.kimpanel
-
-    # Hyprland
-    mako
-    hyprshot
+    # Screen recording
     ffmpeg
     wf-recorder
   ];

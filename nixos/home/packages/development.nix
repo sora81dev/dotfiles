@@ -46,11 +46,6 @@ in
 
     # Cloudflare Workers CLI
     wrangler
-
-    # Libraries
-    libGL
-    icu
-    libice
   ];
 
   home.sessionVariables = {
