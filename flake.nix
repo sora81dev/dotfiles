@@ -25,7 +25,6 @@
     {
       nixpkgs,
       home-manager,
-      zen-browser,
       gazelle,
       ...
     }@inputs:
@@ -39,8 +38,7 @@
           };
 
           modules = [
-            ./nixos/machines/hp-notebook/hardware-configuration.nix
-            ./nixos/configuration.nix
+            ./nixos/machines/hp-notebook
 
             home-manager.nixosModules.home-manager
             {

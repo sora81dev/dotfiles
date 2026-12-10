@@ -10,16 +10,15 @@ Personal NixOS + Home Manager flake for user `sora81dev`. Desktop: **Niri** on W
 | Home only (non-NixOS) | `home-manager switch --flake /home/sora81dev/dotfiles#sora81dev` |
 | Preferred wrapper | `nh os switch` / `nh home switch` (`programs.nh` → flake at `/home/sora81dev/dotfiles`) |
 
-After editing **system** modules under `nixos/modules/` or `configuration.nix`, use **nixos-rebuild**. After **home** programs/packages only, rebuild still goes through the same flake on NixOS (home-manager is embedded in the NixOS config).
+After editing **system** modules under `nixos/modules/` or `nixos/machines/`, use **nixos-rebuild**. After **home** programs/packages only, rebuild still goes through the same flake on NixOS (home-manager is embedded in the NixOS config).
 
 ## Repository layout
 
 ```
 flake.nix                 # hp-notebook + homeConfigurations.sora81dev
 nixos/
-  configuration.nix       # System imports, users, boot, timezone
   modules/                # NixOS system modules: core/ hardware/ desktop/ network/ programs/
-  machines/hp-notebook/   # hardware-configuration.nix (only host today)
+  machines/hp-notebook/   # Host entry (default.nix: hostname, stateVersion, imports modules/) + hardware-configuration.nix
   home/
     shared.nix            # Entry: nixos.nix vs home-manager.nix by isNixOS
     nixos.nix             # Home on NixOS (packages, udiskie, imports programs/)
@@ -34,7 +33,7 @@ commands/                 # User shell helpers (not auto-installed; reference on
 archive/                  # Old configs; do not wire without asking
 ```
 
-**Split rule:** system services and hardware → `nixos/modules/` + `configuration.nix`. User apps, dotfiles, CLI → `nixos/home/`.
+**Split rule:** system services and hardware → `nixos/modules/`; host-only settings → `nixos/machines/<host>/`. User apps, dotfiles, CLI → `nixos/home/`.
 
 **Plain-tree dotfiles** (`niri/`, `nvim/`, `fcitx5/`) are deployed with `xdg.configFile.*.source` from Nix; edit the tree in-repo, then rebuild.
 
@@ -58,7 +57,7 @@ archive/                  # Old configs; do not wire without asking
 - **Audio:** PulseAudio disabled; **PipeWire** + `wireplumber`. Tools: `wpctl`, `pavucontrol` (in system packages).
 - **Discord mic silent but device works:** In pavucontrol **Recording**, check **WEBRTC VoiceEngine** stream volume (not just the mic source). `wpctl get-volume` on the Discord capture stream; `0.00` → set to `1.0`.
 - **HP OmniBook internal mics:** Prefer **Digital Microphone**; **Stereo Microphone** may capture silence on this hardware.
-- **User groups** (in `configuration.nix`): no `audio` group; session PipeWire ACLs are used.
+- **User groups** (in `nixos/modules/core/users.nix`): no `audio` group; session PipeWire ACLs are used.
 - **Timezone:** `Asia/Tokyo`.
 
 ## Conventions for agents

@@ -1,4 +1,5 @@
-{ inputs, ... }: {
+{ ... }:
+{
   imports = [
     ./btop
     ./direnv
@@ -27,6 +28,4 @@
     ./wlogout
     ./zsh
   ];
-
-  _module.args = { inherit inputs; };
 }

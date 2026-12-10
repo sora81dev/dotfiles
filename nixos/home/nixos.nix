@@ -1,8 +1,4 @@
-{
-  pkgs,
-  inputs,
-  ...
-}:
+{ pkgs, ... }:
 {
   imports = [
     ./programs
@@ -10,8 +6,6 @@
 
     ./packages/nixos
   ];
-
-  _module.args = { inherit inputs; };
 
   # Enable Removable Media
   # https://wiki.nixos.org/wiki/USB_storage_devices
