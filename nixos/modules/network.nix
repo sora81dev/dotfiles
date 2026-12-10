@@ -15,6 +15,7 @@
   # Pin home Wi-Fi to 5GHz (a 2.4GHz AP broadcasts the same SSID and caps at ~60Mbps).
   # SSID/PSK live outside the repo: /etc/NetworkManager/wifi.env (HOME_5G_SSID=..., HOME_5G_PSK=...)
   networking.networkmanager = {
+    enable = true;
     wifi.powersave = false;
 
     ensureProfiles = {
