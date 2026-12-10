@@ -18,6 +18,7 @@
     ./niri
     ./nvim
     ./obsidian
+    ./quickshell
     ./rofi
     ./stm32
     ./swaync

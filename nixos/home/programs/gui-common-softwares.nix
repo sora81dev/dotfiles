@@ -24,5 +24,6 @@ in
     rpi-imager
     discord
     vial
+    eyedropper
   ];
 }

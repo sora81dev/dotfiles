@@ -156,6 +156,9 @@ binds {
   Ctrl+Print { screenshot-screen; }
   Alt+Print { screenshot-window; }
 
+  // Color picker (copies hex to clipboard, toast via quickshell)
+  Mod+Shift+C { spawn-sh "c=$(niri msg pick-color | grep -oE '#[0-9a-fA-F]{6}') && printf %s \"$c\" | wl-copy && qs -c battery ipc call color copied \"$c\""; }
+
   Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
   // The quit action will show a confirmation dialog to avoid accidental exits.
