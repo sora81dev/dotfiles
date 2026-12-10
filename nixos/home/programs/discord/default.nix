@@ -2,7 +2,7 @@
 let
   # nixpkgs still ships 1.0.168; pin 1.0.170 until it lands upstream
   discordBase = pkgs.discord.override {
-    source = lib.importJSON ./discord-sources.json;
+    source = lib.importJSON ./sources.json;
   };
   # 1.0.170 dropped the legacy loader that read ~/.config/discord/<ver>/modules,
   # so point the host at the bundled modules via build_info.json instead.
@@ -18,12 +18,7 @@ let
   };
 in
 {
-  home.packages = with pkgs; [
-    chromium
-    osu-lazer-bin
-    rpi-imager
+  home.packages = [
     discord
-    vial
-    eyedropper
   ];
 }

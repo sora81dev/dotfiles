@@ -1,12 +1,10 @@
 { inputs, ... }: {
   imports = [
     ./btop
-    ./cloudflare-cf
-    ./cosmic-files
     ./direnv
+    ./discord
     ./dolphin
     ./fcitx5
-    ./games
     ./gazelle
     ./ghostty
     ./git
@@ -21,20 +19,13 @@
     ./quickshell
     ./rofi
     ./steam
-    ./stm32
     ./swaync
     ./thunderbird
-    ./typst
     ./unity
-    ./vial
     ./vscode
     ./waybar
-    ./wine
     ./wlogout
-    ./zen-browser
     ./zsh
-
-    ./gui-common-softwares.nix
   ];
 
   _module.args = { inherit inputs; };

@@ -8,9 +8,7 @@
     ./programs
     ./packages
 
-    # NixOS-only package lists
-    ./packages/toolchains.nix
-    ./packages/ai.nix
+    ./packages/nixos
   ];
 
   _module.args = { inherit inputs; };

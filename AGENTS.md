@@ -23,10 +23,9 @@ nixos/
   home/
     shared.nix            # Entry: nixos.nix vs home-manager.nix by isNixOS
     nixos.nix             # Home on NixOS (packages, udiskie, imports programs/)
-    programs/             # One dir per app → home-manager options + xdg symlinks
-    packages/             # home.packages lists
-    development/          # Zephyr, AI tooling, etc.
-    build-packages/       # Custom derivations (callPackage from programs)
+    programs/             # One dir per app that has config / custom wrapper (home-manager options, xdg files)
+    packages/             # Plain home.packages lists; packages/nixos/ = NixOS-only lists
+    build-packages/       # Custom derivations (callPackage from programs/packages)
 niri/                     # Niri KDL → ~/.config/niri (via home programs/niri)
 nvim/                     # Neovim lua → ~/.config/nvim
 fcitx5/                   # IME config → ~/.config/fcitx5
@@ -48,7 +47,8 @@ archive/                  # Old configs; do not wire without asking
 | Niri / portal / waybar | `nixos/modules/desktop/niri.nix`, `nixos/modules/desktop/common.nix` |
 | Keyboard (system) | `nixos/modules/hardware/keyboard.nix` |
 | Keymaps (Niri) | `niri/keymap.kdl`, `niri/config.kdl` |
-| Discord, GUI apps | `nixos/home/programs/gui-common-softwares.nix` |
+| Discord | `nixos/home/programs/discord/` |
+| GUI apps (package only) | `nixos/home/packages/nixos/apps.nix` |
 | Fcitx5 / Mozc | `nixos/home/programs/fcitx5/`, `fcitx5/` |
 | Ghostty | `nixos/home/programs/ghostty/default.nix` |
 | Neovim | `nvim/`, `nixos/home/programs/nvim/default.nix` |

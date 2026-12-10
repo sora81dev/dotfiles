@@ -1,4 +1,7 @@
 { pkgs, ... }:
+let
+  cloudflare-cf = pkgs.callPackage ../../build-packages/cloudflare-cf { };
+in
 {
   home.packages = with pkgs; [
     tree
@@ -8,9 +11,6 @@
     # C / C++
     gcc
     clang-tools
-
-    # Embedded
-    platformio
 
     # Rust
     rustc
@@ -23,7 +23,11 @@
     pnpm
     bun
 
-    # Cloudflare Tunnel
+    # Typst
+    typst
+
+    # Cloudflare
     cloudflared
+    cloudflare-cf
   ];
 }
