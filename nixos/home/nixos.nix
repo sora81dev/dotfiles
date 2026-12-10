@@ -7,34 +7,13 @@
   imports = [
     ./programs
     ./packages
-    ./development
+
+    # NixOS-only package lists
+    ./packages/toolchains.nix
+    ./packages/ai.nix
   ];
 
   _module.args = { inherit inputs; };
-
-  # Packages
-  home.packages = with pkgs; [
-    tree
-    platformio
-
-    gcc
-    clang-tools
-
-    # Rust
-    rustc
-    cargo
-    cargo-generate
-    rustfmt
-    tokei
-
-    ghq
-
-    # NodeJS
-    nodejs
-    pnpm
-    bun
-
-  ];
 
   # Enable Removable Media
   # https://wiki.nixos.org/wiki/USB_storage_devices

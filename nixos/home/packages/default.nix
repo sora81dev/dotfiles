@@ -1,11 +1,10 @@
+# Shared by NixOS and standalone Home Manager.
+# NixOS-only lists (toolchains.nix, ai.nix) are imported from ../nixos.nix.
 {
   imports = [
-    ./file-control
-    ./management-tools
-
-    ./common-packages.nix
+    ./cli.nix
+    ./desktop.nix
     ./development.nix
-    ./language.nix
-    ./utilities.nix
+    ./electronics.nix
   ];
 }

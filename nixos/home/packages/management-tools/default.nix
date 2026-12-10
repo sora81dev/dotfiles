@@ -1,5 +1,0 @@
-{
-  imports = [
-    ./network-tools.nix
-  ];
-}
