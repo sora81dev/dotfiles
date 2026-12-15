@@ -15,6 +15,10 @@
 
     gazelle.url = "github:Zeus-Deus/gazelle-tui";
 
+    # Mesa 26.3.2 only. The system nixpkgs pin still has 26.3.0, which is the
+    # version SteamVR's Intel encoder bug was reported against.
+    mesa-nixpkgs.url = "github:nixos/nixpkgs/a349d4b3ce421fa2a68b233bf13609665ebf0884";
+
     wallpapers = {
       url = "git+ssh://git@github.com/sora81dev/dotfiles-wallpapers?ref=main";
       flake = false;

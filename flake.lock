@@ -57,6 +57,22 @@
         "type": "github"
       }
     },
+    "mesa-nixpkgs": {
+      "locked": {
+        "lastModified": 1796840808,
+        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1762363567,
@@ -93,6 +109,7 @@
       "inputs": {
         "gazelle": "gazelle",
         "home-manager": "home-manager",
+        "mesa-nixpkgs": "mesa-nixpkgs",
         "nixpkgs": "nixpkgs_2",
         "wallpapers": "wallpapers",
         "zen-browser": "zen-browser"
