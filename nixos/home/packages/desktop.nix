@@ -12,7 +12,7 @@
     simple-scan
 
     # Text Editor
-    marktext
+    apostrophe
 
     # Music Player
     vlc
