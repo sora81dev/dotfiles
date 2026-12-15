@@ -16,5 +16,8 @@
 
     # Music Player
     vlc
+
+    # Visual PDF editor
+    pdfcraft
   ];
 }
