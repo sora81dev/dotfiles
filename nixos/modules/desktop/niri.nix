@@ -26,6 +26,21 @@ in
 
   programs.xwayland.enable = true;
 
+  # Niri does not start an XDG autostart polkit agent. SteamVR's vrsetup.sh
+  # uses pkexec to grant CAP_SYS_NICE to vrcompositor-launcher.
+  systemd.user.services.polkit-gnome-authentication-agent-1 = {
+    description = "polkit authentication agent";
+    wantedBy = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    partOf = [ "graphical-session.target" ];
+    serviceConfig = {
+      ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
+      Restart = "on-failure";
+      RestartSec = 1;
+      TimeoutStopSec = 10;
+    };
+  };
+
   environment.systemPackages = [
     # X11 compatibility for niri
     xwayland-satellite-latest
