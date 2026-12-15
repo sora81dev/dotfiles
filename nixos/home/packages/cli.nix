@@ -34,5 +34,8 @@
     # Disk / partition tools
     ntfs3g
     parted
+
+    # PDF
+    pdftk
   ];
 }
