@@ -16,6 +16,7 @@ require("nvim-treesitter").install({
 	"tsx",
 	"typst",
 	"typescript",
+	"zig",
 })
 
 vim.api.nvim_create_autocmd("FileType", {
@@ -36,6 +37,7 @@ vim.api.nvim_create_autocmd("FileType", {
 		"typescript",
 		"typescriptreact",
 		"typst",
+		"zig",
 	},
 	callback = function()
 		-- Parser may still be compiling right after install(); skip instead of erroring.
