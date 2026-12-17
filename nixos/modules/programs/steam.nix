@@ -41,7 +41,20 @@ in
     ];
   };
 
-  programs.gamescope.enable = true;
+  # Nested on niri, gamescope's Wayland backend exports cursor-sized
+  # buffers with I915_FORMAT_MOD_4_TILED_MTL_RC_CCS_CC (stride 512).
+  # Smithay treats that as out of bounds (stride * height past the BO)
+  # and kills the client, so the session dies as soon as a cursor is set.
+  # Implicit modifiers allocate a linear BO that passes the check.
+  # The override is Lua, and 0 is truthy there, so the value is `false`.
+  programs.gamescope = {
+    enable = true;
+    env.gamescope_wayland_use_modifiers = "false";
+  };
+
+  environment.systemPackages = with pkgs; [
+    vulkan-tools
+  ];
 
   # PathChanged only. PathExists retriggers whenever setcap updates the
   # xattr, and that loop hits the start limit during activation.
