@@ -44,6 +44,9 @@ in
     # Go
     go
 
+    # Zig
+    zig
+
     # Cloudflare Workers CLI
     wrangler
   ];
