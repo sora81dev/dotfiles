@@ -198,3 +198,9 @@ vim.lsp.enable("kotlin_lsp")
 --- ----------
 vim.lsp.config("tinymist", {})
 vim.lsp.enable("tinymist")
+
+--- ----------
+--- Zig
+--- ----------
+vim.lsp.config("zls", {})
+vim.lsp.enable("zls")

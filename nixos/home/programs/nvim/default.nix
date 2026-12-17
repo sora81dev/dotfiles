@@ -23,6 +23,7 @@ in
     texlab # LaTeX
     vscode-langservers-extracted # HTML, CSS, JSON
     yaml-language-server # YAML
+    zls # Zig
 
     # Formatter
     biome
