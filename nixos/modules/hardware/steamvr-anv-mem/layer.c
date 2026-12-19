@@ -1,17 +1,43 @@
 /* SteamVR's vrlink encoder only accepts a Vulkan memory type whose flags
  * include HOST_VISIBLE | HOST_COHERENT | HOST_CACHED. ANV on this Arc iGPU
- * splits those into a write-combined type and a cached type, so the search
- * fails with "Failed to get host visible + host coherent memory type" and
- * SteamVR reports error 499.
+ * (i915) splits those into a write-combined type and a cached type, so the
+ * search fails with "Failed to get host visible + host coherent memory type"
+ * and SteamVR reports error 499.
  *
  * The cached type is the one vrlink can actually use for bitstream readback.
- * On this LLC iGPU it is coherent in practice; ANV just does not set the bit.
+ * On this LLC iGPU that GPU-write/CPU-read path is coherent in practice; ANV
+ * just does not set the bit.
+ *
+ * Do not advertise that to anything else. DXVK treats HOST_CACHED |
+ * HOST_COHERENT as flush-free and will upload textures through it. CPU writes
+ * on the cached type are not visible to texture fetches without an explicit
+ * flush, so games (Factory Town and other DXVK titles) sample garbage.
  */
 #define VK_NO_PROTOTYPES
 #include <vulkan/vulkan.h>
 #include <vulkan/vk_layer.h>
 
 #include <string.h>
+#include <unistd.h>
+
+static int
+steamvr_process(void)
+{
+    static int cached = -1;
+    char path[512];
+    ssize_t n;
+
+    if (cached >= 0)
+        return cached;
+    n = readlink("/proc/self/exe", path, sizeof(path) - 1);
+    if (n < 0) {
+        cached = 0;
+        return 0;
+    }
+    path[n] = '\0';
+    cached = strstr(path, "SteamVR") != NULL;
+    return cached;
+}
 
 #define EXPORT __attribute__((visibility("default")))
 
@@ -30,7 +56,7 @@ patch(VkPhysicalDevice physicalDevice, VkPhysicalDeviceMemoryProperties *props)
         VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT | VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT |
         VK_MEMORY_PROPERTY_HOST_CACHED_BIT;
 
-    if (!g_get_props)
+    if (!g_get_props || !steamvr_process())
         return;
     g_get_props(physicalDevice, &device);
     if (device.vendorID != 0x8086)
