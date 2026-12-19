@@ -26,8 +26,11 @@ in
         # With it, Mesa 26.3 on this ARL GPU advertises VK_KHR_video_encode_h265.
         ANV_DEBUG = "video-encode";
         # Enables VK_LAYER_STEAMVR_ANV_MEM. vrlink requires a memory type that
-        # is host-visible, host-coherent, and host-cached; ANV exposes the
-        # last two as separate types, so encoder setup exits with error 499.
+        # is host-visible, host-coherent, and host-cached; ANV on i915 exposes
+        # the last two as separate types, so encoder setup exits with error 499.
+        # The layer only rewrites memory flags inside SteamVR processes.
+        # DXVK would otherwise upload textures through that type without
+        # flushing, and games sample garbage.
         STEAMVR_ANV_MEM = "1";
       };
     };
