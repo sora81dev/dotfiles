@@ -6,6 +6,7 @@
     extraGroups = [
       "cdrom"
       "docker"
+      "dialout"
       "wheel"
       "networkmanager"
       "video"
