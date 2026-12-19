@@ -202,5 +202,13 @@ vim.lsp.enable("tinymist")
 --- ----------
 --- Zig
 --- ----------
-vim.lsp.config("zls", {})
+vim.lsp.config("zls", {
+	capabilities = {
+		workspace = {
+			didChangeWatchedFiles = {
+				dynamicRegistration = true,
+			},
+		},
+	},
+})
 vim.lsp.enable("zls")

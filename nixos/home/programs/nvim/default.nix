@@ -32,6 +32,7 @@ in
     # Plugin build dependencies
     cmake
     gcc
+    inotify-tools
     tree-sitter
     prettier
     ripgrep
