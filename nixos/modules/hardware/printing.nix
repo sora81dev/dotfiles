@@ -8,13 +8,17 @@
 
   services.printing = {
     enable = true;
+
     drivers = with pkgs; [
-      cups-filters
-      cups-browsed
       gutenprint
     ];
 
-    cups-pdf.enable = true;
+    browsed.enable = true;
+
+    cups-pdf = {
+      enable = true;
+      instances.PDF.settings.Out = "\${HOME}/Documents/PDF";
+    };
   };
 
   services.ipp-usb.enable = true;
