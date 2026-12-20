@@ -25,5 +25,9 @@
 
     # Archive Manager
     file-roller
+
+    # Video Editor
+    kdePackages.kdenlive
+    davinci-resolve
   ];
 }
