@@ -1,0 +1,19 @@
+{
+  "SettingsVersion": 18,
+  "AppRules": [
+    {
+      "Process": "com.mitchellh.ghostty",
+      "Enabled": true,
+      "Profile": "General",
+      "Commit": "Auto",
+      "TextInput": false
+    },
+    {
+      "Process": "ghostty",
+      "Enabled": true,
+      "Profile": "General",
+      "Commit": "Auto",
+      "TextInput": false
+    }
+  ]
+}
