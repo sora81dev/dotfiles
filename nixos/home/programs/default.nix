@@ -7,7 +7,7 @@
     ./discord
     ./dolphin
     ./fcitx5
-    ./gazelle
+    ./wlctl
     ./ghostty
     ./git
     ./latex

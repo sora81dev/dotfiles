@@ -13,7 +13,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    gazelle.url = "github:Zeus-Deus/gazelle-tui";
+    wlctl = {
+      url = "github:aashish-thapa/wlctl";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Official Nix packaging landed after v1.8.0. Pin the first tag that ships it.
     # Do not set inputs.nixpkgs.follows: Mozc and llama-server are built with
@@ -34,7 +37,6 @@
     {
       nixpkgs,
       home-manager,
-      gazelle,
       meltype,
       ...
     }@inputs:
@@ -59,7 +61,6 @@
               home-manager.users.sora81dev = {
                 imports = [
                   ./nixos/home/shared.nix
-                  gazelle.homeModules.gazelle
                 ];
               };
 
