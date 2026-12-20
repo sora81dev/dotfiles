@@ -59,3 +59,16 @@ window-rule {
   match app-id="com-st-stlinkupgrade-app-MainApp"
   open-floating true
 }
+
+// Cities: Skylines is an X11/Unity game. niri's default column width is 50%,
+// so the window opens around 1088px wide while Unity keeps rendering 1920x1200
+// and downscales into that tile.
+window-rule {
+    match app-id=r#"^Cities\.x64$"#
+    open-fullscreen true
+}
+
+window-rule {
+    match app-id=r#"^paradox-launcher-cities-skylines$"#
+    open-floating true
+}
