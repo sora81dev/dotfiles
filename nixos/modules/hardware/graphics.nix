@@ -34,6 +34,9 @@ in
     enable32Bit = true;
     extraPackages = [
       pkgs.intel-media-driver
+      # DaVinci Resolve matches GPUs through OpenCL. Without this ICD,
+      # GPUDetect reports "No matched GPUs found" even though Mesa OpenGL works.
+      pkgs.intel-compute-runtime
       (pkgs.callPackage ./steamvr-anv-mem { })
     ];
   };
