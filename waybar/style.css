@@ -4,6 +4,23 @@
   min-height: 25px;
 }
 
+tooltip {
+  background-color: #f0f0f0;
+  border: 1px solid #c8c8c8;
+}
+
+tooltip,
+tooltip *,
+tooltip label {
+  color: #1a1a1a;
+  text-shadow: none;
+  min-height: 0;
+}
+
+tooltip * {
+  background-color: transparent;
+}
+
 #custom-music,
 #network,
 #pulseaudio,
