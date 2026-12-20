@@ -1,6 +1,7 @@
 { ... }:
 {
   imports = [
+    ./appimage.nix
     ./docker.nix
     ./k3b.nix
     ./postgresql.nix

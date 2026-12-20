@@ -2,6 +2,7 @@
 {
   imports = [
     ./btop
+    ./croodenater-video
     ./direnv
     ./discord
     ./dolphin
