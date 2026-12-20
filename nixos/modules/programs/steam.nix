@@ -7,6 +7,19 @@ let
   vrcompositorLauncher = "/home/sora81dev/.local/share/Steam/steamapps/common/SteamVR/bin/linux64/vrcompositor-launcher";
 in
 {
+  # Lets GameMode switch the laptop to the performance platform profile
+  # while a game is running, then restore the previous profile on exit.
+  services.power-profiles-daemon.enable = true;
+
+  programs.gamemode = {
+    enable = true;
+    settings.general = {
+      renice = 10;
+      desiredgov = "performance";
+      igpu_power_threshold = -1;
+    };
+  };
+
   programs.steam = {
     enable = true;
     remotePlay.openFirewall = true;

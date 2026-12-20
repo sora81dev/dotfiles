@@ -14,6 +14,7 @@
       "scanner"
       "lp"
       "plugdev"
+      "gamemode"
     ];
   };
   users.groups.plugdev = { };
