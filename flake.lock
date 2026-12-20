@@ -57,6 +57,25 @@
         "type": "github"
       }
     },
+    "meltype": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1797433445,
+        "narHash": "sha256-OsuJZgNWmwb0FOI/nscPDHSBwImrMJOrBldgyP5ALzo=",
+        "owner": "meltype",
+        "repo": "Meltype",
+        "rev": "9ea8fd153f58577b640185d7281a11a988f687ce",
+        "type": "github"
+      },
+      "original": {
+        "owner": "meltype",
+        "ref": "v1.9.0-pre.1",
+        "repo": "Meltype",
+        "type": "github"
+      }
+    },
     "mesa-nixpkgs": {
       "locked": {
         "lastModified": 1796840808,
@@ -91,6 +110,22 @@
     },
     "nixpkgs_2": {
       "locked": {
+        "lastModified": 1796840808,
+        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
         "lastModified": 1794537146,
         "narHash": "sha256-Wpz/7x/YWnDIBu7yj6ixe8j6fIMsidd9Y+o1PqPF3iM=",
         "owner": "nixos",
@@ -109,8 +144,9 @@
       "inputs": {
         "gazelle": "gazelle",
         "home-manager": "home-manager",
+        "meltype": "meltype",
         "mesa-nixpkgs": "mesa-nixpkgs",
-        "nixpkgs": "nixpkgs_2",
+        "nixpkgs": "nixpkgs_3",
         "wallpapers": "wallpapers",
         "zen-browser": "zen-browser"
       }

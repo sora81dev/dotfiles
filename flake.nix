@@ -15,6 +15,11 @@
 
     gazelle.url = "github:Zeus-Deus/gazelle-tui";
 
+    # Official Nix packaging landed after v1.8.0. Pin the first tag that ships it.
+    # Do not set inputs.nixpkgs.follows: Mozc and llama-server are built with
+    # Meltype's locked nixpkgs so they can be fetched from meltype.cachix.org.
+    meltype.url = "github:meltype/Meltype/v1.9.0-pre.1";
+
     # Mesa 26.3.2 only. The system nixpkgs pin still has 26.3.0, which is the
     # version SteamVR's Intel encoder bug was reported against.
     mesa-nixpkgs.url = "github:nixos/nixpkgs/a349d4b3ce421fa2a68b233bf13609665ebf0884";
@@ -30,6 +35,7 @@
       nixpkgs,
       home-manager,
       gazelle,
+      meltype,
       ...
     }@inputs:
     {
@@ -67,7 +73,10 @@
       };
 
       homeConfigurations."sora81dev" = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        pkgs = import nixpkgs {
+          system = "x86_64-linux";
+          overlays = [ meltype.overlays.default ];
+        };
 
         modules = [
           ./nixos/home/shared.nix
