@@ -1,5 +1,6 @@
 { ... }:
 let
+  archiveManager = "org.gnome.FileRoller.desktop";
   browser = "firefox-devedition.desktop";
   mail = "thunderbird.desktop";
   fileManager = "com.system76.CosmicFiles.desktop";

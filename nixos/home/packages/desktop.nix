@@ -22,5 +22,8 @@
 
     # Browser
     firefox-devedition
+
+    # Archive Manager
+    file-roller
   ];
 }
