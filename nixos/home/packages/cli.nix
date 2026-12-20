@@ -37,5 +37,8 @@
 
     # PDF
     pdftk
+
+    # cat command with syntax highlighting
+    bat
   ];
 }
