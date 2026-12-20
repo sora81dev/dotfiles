@@ -19,5 +19,8 @@
 
     # Visual PDF editor
     pdfcraft
+
+    # Browser
+    firefox-devedition
   ];
 }

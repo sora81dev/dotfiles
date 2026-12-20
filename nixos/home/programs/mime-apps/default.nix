@@ -1,6 +1,6 @@
 { ... }:
 let
-  browser = "zen.desktop";
+  browser = "firefox-devedition.desktop";
   mail = "thunderbird.desktop";
   fileManager = "com.system76.CosmicFiles.desktop";
 in
@@ -8,6 +8,9 @@ in
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
+      # Archive Files
+      "application/zip" = archiveManager;
+
       # File manager
       "inode/directory" = fileManager;
 
