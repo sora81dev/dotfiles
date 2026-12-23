@@ -16,6 +16,7 @@
     ./nextcloud-client
     ./nh
     ./niri
+    ./noctalia
     ./nvim
     ./obsidian
     ./quickshell

@@ -52,13 +52,17 @@
     "interface": "wlp0s20f3",
     "interval": 30,
     "format-wifi": "   {essid}",
-    "max-length": 20
+    "max-length": 20,
+    "on-click": "noctalia msg panel-toggle control-center network",
+    "on-click-right": "env GTK_IM_MODULE=wayland ghostty -e wlctl"
   },
   "pulseaudio": {
     "format": "   {volume}%",
     "scroll-step": 2,
     "min-length": 10,
-    "max-length": 10
+    "max-length": 10,
+    "on-click": "noctalia msg panel-toggle control-center audio",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
   },
   "memory": {
     "format": "   {}%",
