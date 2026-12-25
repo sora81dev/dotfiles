@@ -29,5 +29,8 @@
     # Video Editor
     kdePackages.kdenlive
     davinci-resolve
+
+    # Network Contents Viewer
+    netflix
   ];
 }
