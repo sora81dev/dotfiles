@@ -24,7 +24,6 @@
     ./steam
     ./swaync
     ./thunderbird
-    ./unity
     ./vscode
     ./waybar
     ./wlogout
