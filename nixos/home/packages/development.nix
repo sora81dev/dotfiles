@@ -3,7 +3,7 @@ let
   # Skiko (Compose Desktop) dlopens libGL.so.1, which is not on the loader path on NixOS
   idea = pkgs.symlinkJoin {
     name = "intellij-idea-wrapped";
-    paths = [ pkgs.jetbrains.idea ];
+    paths = [ pkgs.intellij-idea ];
     nativeBuildInputs = [ pkgs.makeWrapper ];
     postBuild = ''
       wrapProgram $out/bin/intellij-idea \
