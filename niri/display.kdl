@@ -10,7 +10,7 @@ output "eDP-1" {
 
     // Reoslution Settings
     // You can check with `niri msg outputs`
-    mode "1920x1080@120.030"
+    mode "2240x1400@60.002"
 
     scale 1.3
 
