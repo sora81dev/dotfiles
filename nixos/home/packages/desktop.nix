@@ -12,7 +12,8 @@
     simple-scan
 
     # Text Editor
-    apostrophe
+    # nixpkgs still builds Apostrophe with Python 3.12, which cannot evaluate Sphinx 9.2.
+    (apostrophe.override { python312Packages = python3Packages; })
 
     # Music Player
     vlc
