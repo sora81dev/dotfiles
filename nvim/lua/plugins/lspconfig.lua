@@ -1,6 +1,7 @@
 return {
   {
     "neovim/nvim-lspconfig",
-    event = { "BufReadPre", "BufNewFile" },
+    -- config.lsp enables servers during startup, before BufReadPre.
+    lazy = false,
   },
 }

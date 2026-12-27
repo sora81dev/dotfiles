@@ -50,6 +50,7 @@ local function uses_arm_toolchain(root_dir)
 end
 
 vim.lsp.config("clangd", {
+	filetypes = { "c", "c.doxygen", "cpp", "cpp.doxygen", "objc", "objcpp", "cuda" },
 	cmd = function(dispatchers, config)
 		local cmd = {
 			"clangd",
