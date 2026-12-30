@@ -23,6 +23,7 @@
 
     # Browser
     firefox-devedition
+    google-chrome
 
     # Archive Manager
     file-roller
