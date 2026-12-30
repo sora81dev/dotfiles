@@ -1,7 +1,7 @@
 { ... }:
 let
   archiveManager = "org.gnome.FileRoller.desktop";
-  browser = "firefox-devedition.desktop";
+  browser = "google-chrome.desktop";
   mail = "thunderbird.desktop";
   fileManager = "com.system76.CosmicFiles.desktop";
 in
