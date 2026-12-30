@@ -23,7 +23,9 @@
 
     # Browser
     firefox-devedition
-    google-chrome
+    (google-chrome.override {
+      commandLineArgs = "--lang=ja";
+    })
 
     # Archive Manager
     file-roller
