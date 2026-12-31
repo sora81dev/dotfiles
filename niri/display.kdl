@@ -18,8 +18,8 @@ output "eDP-1" {
     // normal, 90, 180, 270, flipped, flipped-90, flipped-180 and flipped-270.
     transform "normal"
 
-    // Position of the output in the global coordinate space.
-    position x=1280 y=0
+    // Logical pixels. 2240×1400 at scale 1.25 is 1792×1120.
+    position x=0 y=0
 }
 
 // ----------
@@ -31,7 +31,8 @@ output "HKC OVERSEAS LIMITED 24E4 0000000000001" {
   mode "1920x1080@60.000"
   scale 1.0
   transform "normal"
-  position x=2400 y=0
+  // Right of the built-in panel (logical width 1792).
+  position x=1792 y=0
   focus-at-startup
 }
 
@@ -44,5 +45,6 @@ output "Sharp Corporation PN-L603W 0x0C359404" {
   mode "1920x1080@60.000"
   scale 1.0
   transform "normal"
-  position x=2400 y=0
+  // Right of the built-in panel (logical width 1792).
+  position x=1792 y=0
 }
