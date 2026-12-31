@@ -20,9 +20,13 @@
     recursive = true;
   };
 
-  # Meltype settings. Learning data in the same directory stays writable.
+  # Meltype settings and user dictionary. Learning data in the same directory stays writable.
   xdg.dataFile."Meltype/config.json" = {
     source = ./../../../../meltype/config.json;
+    force = true;
+  };
+  xdg.dataFile."Meltype/userdict.txt" = {
+    source = ./../../../../meltype/userdict.txt;
     force = true;
   };
 
