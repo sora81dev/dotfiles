@@ -156,6 +156,11 @@ binds {
   Ctrl+Print { screenshot-screen; }
   Alt+Print { screenshot-window; }
 
+  // Screen recording (toggle, always with desktop audio)
+  Mod+Shift+S repeat=false hotkey-overlay-title="Screen Recording" {
+    spawn-sh "bash ~/.config/niri/scripts/screenrecord.sh";
+  }
+
   // Color picker (copies hex to clipboard, toast via quickshell)
   Mod+Shift+C { spawn-sh "c=$(niri msg pick-color | grep -oE '#[0-9a-fA-F]{6}') && printf %s \"$c\" | wl-copy && qs -c battery ipc call color copied \"$c\""; }
 
