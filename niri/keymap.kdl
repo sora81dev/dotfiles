@@ -20,6 +20,9 @@ binds {
   XF86AudioMute {
     spawn "pamixer" "-t";
   }
+  XF86AudioMicMute {
+    spawn "pamixer" "--default-source" "-t";
+  }
 
   // App Launcher
   Mod+E repeat=false {

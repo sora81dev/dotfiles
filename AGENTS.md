@@ -57,6 +57,8 @@ archive/                  # Old configs; do not wire without asking
 - **Audio:** PulseAudio disabled; **PipeWire** + `wireplumber`. Tools: `wpctl`, `pavucontrol` (in system packages).
 - **Discord mic silent but device works:** In pavucontrol **Recording**, check **WEBRTC VoiceEngine** stream volume (not just the mic source). `wpctl get-volume` on the Discord capture stream; `0.00` → set to `1.0`.
 - **HP OmniBook internal mics:** Prefer **Digital Microphone**; **Stereo Microphone** may capture silence on this hardware.
+- **Mute LEDs (F6/F9):** Kernel `hda::mute` follows speaker mute via the `audio-mute` trigger. Mic mute is software in PipeWire, so `micmute-led-sync` mirrors `@DEFAULT_AUDIO_SOURCE@` onto `hda::micmute`. `brightnessctl set` on these LEDs switches the trigger to `none`.
+- **F9 mic mute key (OmniBook 7 14-fr0xxx):** atkbd reports unknown scancode `0x82`; hp-wmi sends `KEY_MICMUTE`. hwdb marks `KEYBOARD_KEY_82=unknown`. niri binds `XF86AudioMicMute` because custom `binds` replace the default config.
 - **User groups** (in `nixos/modules/core/users.nix`): no `audio` group; session PipeWire ACLs are used.
 - **Timezone:** `Asia/Tokyo`.
 
